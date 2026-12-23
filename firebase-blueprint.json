@@ -1,0 +1,161 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private workspace owner profile used for relational access verification.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth user UID."
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "User display name."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["uid", "displayName", "createdAt", "updatedAt"]
+    },
+    "Meeting": {
+      "title": "Meeting",
+      "description": "Bilingual (Thai and English) meeting record with multilingual transcript (TH/EN/JA), executive summary, decisions, and action items.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Meeting document identifier."
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "titleTh": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Meeting title in Thai."
+        },
+        "titleEn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Meeting title in English."
+        },
+        "meetingDate": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Meeting date ISO string."
+        },
+        "durationSeconds": {
+          "type": "integer",
+          "description": "Audio recording duration in seconds (0 to 86400)."
+        },
+        "sourceLanguage": {
+          "type": "string",
+          "enum": ["auto", "th", "en", "ja"],
+          "description": "Audio language mode."
+        },
+        "detectedLanguages": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Detected languages in the audio."
+        },
+        "participants": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Comma-separated participant names."
+        },
+        "transcript": {
+          "type": "string",
+          "maxLength": 120000,
+          "description": "Verbatim multilingual transcript (TH/EN/JA)."
+        },
+        "summaryTh": {
+          "type": "string",
+          "maxLength": 40000,
+          "description": "Structured meeting summary in Thai."
+        },
+        "summaryEn": {
+          "type": "string",
+          "maxLength": 40000,
+          "description": "Structured meeting summary in English."
+        },
+        "keyDecisionsTh": {
+          "type": "array",
+          "description": "Bounded list of key decisions in Thai (max 30)."
+        },
+        "keyDecisionsEn": {
+          "type": "array",
+          "description": "Bounded list of key decisions in English (max 30)."
+        },
+        "actionItems": {
+          "type": "array",
+          "description": "Bounded list of bilingual action items (max 40)."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "finalized"],
+          "description": "Minutes workflow status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "titleTh",
+        "titleEn",
+        "meetingDate",
+        "durationSeconds",
+        "sourceLanguage",
+        "detectedLanguages",
+        "participants",
+        "transcript",
+        "summaryTh",
+        "summaryEn",
+        "keyDecisionsTh",
+        "keyDecisionsEn",
+        "actionItems",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Workspace owner profile document."
+    },
+    "/users/{userId}/meetings/{meetingId}": {
+      "schema": { "$ref": "#/entities/Meeting" },
+      "description": "Meeting minutes belonging to the user."
+    }
+  }
+}

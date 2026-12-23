@@ -1,0 +1,6 @@
+{
+  "name": "ScribeNote AI — Meeting Minutes",
+  "description": "Smart meeting recorder & bilingual minutes generator supporting Thai, English, and Japanese audio transcription with instant Word (.docx) export.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
